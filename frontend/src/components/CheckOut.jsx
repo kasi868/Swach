@@ -14,9 +14,8 @@ const CheckoutPage = () => {
   const [cartItems, setCartItems] = useState([]);
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [placingOrder, setPlacingOrder] = useState(false);
-  const nav = useNavigate();
+  useNavigate();
   const [payement, setPayment] = useState("");
-  const [update, setupdate] = useState([]);
 
   // Coupon states
   const [couponCode, setCouponCode] = useState("");
@@ -109,7 +108,6 @@ const CheckoutPage = () => {
             selectedAddress={selectedAddress}
             payement={payement}
             cartItems={cartItems}
-            update={setupdate}
             setPlacingOrder={setPlacingOrder}
             appliedCoupon={appliedCoupon} // Pass applied coupon
           />
@@ -129,7 +127,7 @@ const CheckoutPage = () => {
                   className="flex items-center border rounded-lg p-3 bg-gray-50"
                 >
                   <img
-                    src={item.image}
+                    src={item.image && (item.image.startsWith('http://') || item.image.startsWith('https://')) ? item.image : '/default-image.png'}
                     alt={item.name}
                     className="w-16 h-16 object-cover rounded-md"
                   />
